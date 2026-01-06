@@ -1,0 +1,24 @@
+name: Secure CI/CD
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - uses: actions/setup-python@v4
+      with:
+        python-version: 3.9
+
+    - run: pip install -r requirements.txt
+    - run: pytest
+
+    - run: |
+        pip install bandit
+        bandit -r app.py
+
+    - run: |
+        pip install pip-audit
+        pip-audit
